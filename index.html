@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VERTICE — концепт частной хели-ски экспедиции в горах Карибу. Вертолёт, два гида и горный лодж для вашей компании.">
+  <meta name="theme-color" content="#111920">
+  <title>VERTICE — Частный хели-ски в Канаде</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <canvas class="snow" aria-hidden="true" hidden></canvas>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <picture class="hero-photo">
+        <source media="(max-width: 600px)" srcset="assets/cariboo-mobile.jpg">
+        <img src="assets/cariboo.jpg" alt="Красный вертолёт над зимними горами Карибу" width="1536" height="1024" fetchpriority="high">
+      </picture>
+      <header class="nav shell">
+        <a class="wordmark" href="#top" aria-label="VERTICE, на главную"><span class="mark" aria-hidden="true"></span>VERTICE</a>
+        <nav aria-label="Основная навигация">
+          <a href="#experience">Экспедиция</a>
+          <a href="#itinerary">Программа</a>
+          <a href="#lodge">Лодж</a>
+        </nav>
+        <a class="nav-action" href="#plan" data-open-plan>Собрать поездку</a>
+      </header>
+      <div class="hero-main shell">
+        <p class="eyebrow"><span></span>Частная хели-ски экспедиция</p>
+        <h1 id="hero-title">Снег.<br><em>Только ваш.</em></h1>
+        <p class="hero-summary">Ваш вертолёт, два горных гида и неделя фрирайда в канадских горах Карибу.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#experience">Открыть экспедицию</a>
+        </div>
+      </div>
+      <div class="hero-bottom shell">
+        <p><span class="location-dot" aria-hidden="true"></span>Карибу, Британская Колумбия</p>
+        <a class="scroll-link" href="#experience"><span aria-hidden="true"></span>Ниже — о поездке</a>
+      </div>
+    </section>
+
+    <section class="experience" id="experience" aria-labelledby="experience-title">
+      <div class="shell">
+        <dl class="facts">
+          <div><dt>Группа</dt><dd>До 4 гостей</dd></div>
+          <div><dt>Команда</dt><dd>2 личных гида</dd></div>
+          <div><dt>Продолжительность</dt><dd>7 дней</dd></div>
+          <div><dt>Вертолёт</dt><dd>Только для вашей группы</dd></div>
+        </dl>
+        <div class="feature">
+          <div class="feature-photo reveal"><img src="assets/powder.jpg" alt="Лыжник поднимает облако пухляка на спуске" width="1200" height="800" loading="lazy"></div>
+          <div class="feature-copy reveal">
+            <p class="eyebrow"><span></span>Горы Карибу</p>
+            <h2 id="experience-title">Первый след<br><em>после снегопада.</em></h2>
+            <p>Открытые чаши, длинные спуски и лесные склоны. Утром гиды выбирают линии под погоду, состояние снега и уровень вашей группы.</p>
+            <a class="text-link" href="#itinerary">Посмотреть программу</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="itinerary" id="itinerary" aria-labelledby="itinerary-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span></span>Программа</p>
+            <h2 id="itinerary-title">Неделя <em>в Карибу.</em></h2>
+          </div>
+          <p>Темп задаёт ваша группа. Где и когда лететь, команда решает по условиям в горах.</p>
+        </div>
+        <div class="itinerary-grid reveal">
+          <div class="days">
+            <details name="itinerary" open>
+              <summary><span>День 1</span>Прибытие и брифинг</summary>
+              <p>Трансфер в лодж, знакомство с пилотом и гидами, подбор снаряжения и лавинный инструктаж.</p>
+            </details>
+            <details name="itinerary">
+              <summary><span>Дни 2–6</span>Вылеты и фрирайд</summary>
+              <p>Утренний разбор условий, вылет к выбранным склонам и спуски в темпе группы. Если вылеты отменяются, маршрут на день обсуждаем с гидами.</p>
+            </details>
+            <details name="itinerary">
+              <summary><span>День 7</span>Возвращение</summary>
+              <p>Завтрак в лодже, обмен кадрами с поездки и трансфер обратно.</p>
+            </details>
+          </div>
+          <div class="guide-photo"><img src="assets/guides.jpg" alt="Два горных гида обсуждают спуск на заснеженном гребне" width="1050" height="700" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lodge" id="lodge" aria-labelledby="lodge-title">
+      <img class="lodge-photo" src="assets/lodge.jpg" alt="Свет из окон горного лоджа в заснеженном лесу" width="1500" height="1000" loading="lazy">
+      <div class="shell lodge-inner">
+        <div class="lodge-copy reveal">
+          <p class="eyebrow"><span></span>Частный лодж</p>
+          <h2 id="lodge-title">После гор.</h2>
+          <p>Вечером лодж целиком в вашем распоряжении. Сауна, камин и ужин от шефа за одним столом.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="plan" id="plan" aria-labelledby="plan-title">
+      <div class="shell plan-inner reveal">
+        <div>
+          <h2 id="plan-title">Кого берёте <em>в горы?</em></h2>
+          <p>Выберите месяц, размер группы и любимый рельеф. Получится персональный черновик поездки.</p>
+        </div>
+        <a class="button button-dark" href="#trip-plan" data-open-plan>Собрать поездку</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <a class="wordmark" href="#top" aria-label="VERTICE, наверх"><span class="mark" aria-hidden="true"></span>VERTICE</a>
+      <p>Учебный проект. Кемп вымышлен, изображения сгенерированы.</p>
+      <a class="text-link" href="#top">Наверх</a>
+    </div>
+  </footer>
+
+  <dialog id="trip-plan" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close">
+        <button type="submit" class="close-button" aria-label="Закрыть">×</button>
+      </form>
+      <h2 id="dialog-title">Ваша экспедиция</h2>
+      <p>План для себя. Данные остаются на этой странице.</p>
+      <form id="plan-form">
+        <div class="form-grid">
+          <label>Месяц
+            <select name="month">
+              <option>Февраль</option><option>Март</option><option>Апрель</option>
+            </select>
+          </label>
+          <label>Размер группы
+            <select name="group">
+              <option value="1">1 гость</option><option value="2">2 гостя</option><option value="3">3 гостя</option><option value="4" selected>4 гостя</option>
+            </select>
+          </label>
+        </div>
+        <label>Любимый рельеф
+          <select name="terrain">
+            <option>Открытые чаши и длинные спуски</option><option>Лесные спуски</option><option>Разный рельеф</option>
+          </select>
+        </label>
+        <button class="button button-dark" type="submit">Показать мой план</button>
+        <p class="plan-result" role="status" hidden></p>
+      </form>
+    </div>
+  </dialog>
+  <noscript><p class="shell">Для анимации снега и сборки черновика поездки нужен JavaScript.</p></noscript>
+</body>
+</html>

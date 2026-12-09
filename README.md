@@ -1,6 +1,6 @@
 # VERTICE
 
-Учебный лендинг вымышленной частной хели-ски экспедиции в горах Карибу. Витрина и планировщик работают в браузере без сборки, аккаунта и сервера для заявок.
+Лендинг частной хели-ски экспедиции в горах Карибу. Витрина и интерактивный пример поездки работают в браузере без сборки и аккаунта. Даты, стоимость и схема возврата моделируют поездку для 2–4 гостей. Форма заявки демонстрирует заполнение и проверку контактов в браузере. Для доставки заявок потребуется подключить получателя.
 
 Откройте `index.html` в браузере для локального просмотра. Для публикации через GitHub Pages можно выбрать **Settings → Pages → Deploy from a branch**, ветку `main` и папку `/ (root)`. Файл `.nojekyll` отключает обработку статических файлов Jekyll.
 
@@ -10,9 +10,17 @@
 - [Tordrillo Mountain Lodge, Аляска](https://www.tordrillomountainlodge.com/reservations/)
 - [Hokkaido Backcountry Club, Япония](https://www.hokkaidobackcountryclub.com/en/heli-skiing-en/private-heli-skiing/)
 
-## Изображения
+- [Last Frontier — частные пакеты и цены](https://www.lastfrontierheli.com/heliskiing-tours/)
+- [Mica — пример перерасчёта по лётным часам](https://www.micaheli.com/mica-heli-booking-policies)
+- [CMH — подход к безопасности](https://www.cmhheli.com/about/safety)
 
-Сцены созданы встроенным ImageGen. JPEG-файлы лежат в `assets/`.
+## Суммы
+
+Расчёт стоимости сделан в долларах США. За основу взят курс Банка Канады. Суммы округлены до 75 600 долларов за группу и 2 800 долларов за лётный час. [Банк Канады](https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/)
+
+## Изображения и видео
+
+Сцены созданы встроенным ImageGen. Ролик `assets/cariboo-film.mp4` смонтирован из кадров гребня, фасада и гостиной VERTICE. По подаче ориентировались на [ролик Valemount](https://www.cmhheli.com/destinations/valemount).
 
 <details>
 <summary>Промпты ImageGen</summary>
@@ -21,5 +29,10 @@
 - **Пухляк** — Use case: ads-marketing. Landscape 3:2 candid action sports photography for a boutique Canadian Cariboo Mountains heli-ski lodge campaign. One visibly expert alpine skier in dark navy shell, rust red trousers, helmet and goggles (authentic equipment, two skis and two poles), mid carved turn throwing a huge plume of deep powder upslope. Skier in right half center, big dramatic plume. Pristine steeps in the Cariboo Mountains British Columbia, misty spruce trees and slate blue rocky faces far behind, no manufactured tracks. Premium film campaign, cold cyan shadows with overcast silver light, high-end authentic documentary photography with subtle grain. No text, no sign, no logo, no watermark.
 - **Лодж** — Use case: ads-marketing. Landscape 3:2 premium outdoor travel editorial photograph. A small exclusive Canadian timber-and-black-metal lodge with warm panoramic floor-to-ceiling amber lit windows and restrained modern architecture, nestled amongst snowy Cariboo Mountains, British Columbia. At twilight, viewed from across a little open snowy clearing, silhouetted firs with heavy fresh snow framing edges with mountain ridgeline at the back. Comfortable intimate warm interiors visible through glass, no humans. Moody slate-blue film photography, soft snowfall in the air but no visible large foreground blobs, honest wood texture, understated alpine wealth, no text, no signage, no watermarks, no logos.
 - **Гиды** — Use case: ads-marketing. landscape 3:2 film photography for a premium Canadian heli-ski brochure. Two adult professional mountain guides of different heights standing in side profile on a broad snowy alpine ridge in the Cariboo Mountains, British Columbia, checking slope and pointing out a line far across the valley, with helmets, skis and touring packs. Tiny full-body subjects in a very large mountain landscape, one muted brick-red jacket, second dark navy, near left-center of frame; quiet documentary composition, silver cloudy dawn and dusty blue mountains layered on right side. Fine analog grain. No graphics, no text, no watermark, no logos.
+
+- **Спальня лоджа** — Use case: ads-marketing. Create a landscape 3:2 photograph of an intimate private guest suite in the fictional modern VERTICE heliski lodge, Canadian Cariboo Mountains. Premium mountain travel editorial. Quiet comfortable double bed with ivory linens, graphite black metal, pale oak plus dark walnut, carefully composed glass window looking out to evergreens loaded with fresh snow, muted blue twilight outside, warm amber bedside light. Human scale, elegant without ornament, believable real architecture, no people, no logos, no text, no watermark. A natural angle where both wood and snowy window catch the light; coherent with a contemporary lodge with black window frames.
+- **Гостиная и столовая лоджа** — Use case: ads-marketing. Landscape 3:2 architectural editorial photograph from inside a very upscale privately occupied contemporary ski lodge in the Cariboo Mountains, Canada. Inviting low warm fireplace glow, restrained cognac leather lounge chair, oak beams and dark steel, a generous welcoming dining table visible against wall-to-wall black metal framed glass and outside evergreens full of fresh snow, dusk in cool silver-blue against amber interior. No people, no logos, no text, no watermark. Art directed high-end editorial photography, comfortable modern cabin scale, authentic materials, no giant resort architecture.
+
+- **Два гида и четыре гостя** — Use case: ads-marketing. The reference is the edit target for the concept and broad terrain, not for individual skier poses or placement. Reshoot this 3:2 aerial documentary photograph from a helicopter roughly 25% higher and backed off. Keep the beautiful cool-blue Cariboo ridges, unsaturated natural winter daylight, and broad clean snow face falling downhill toward the lower-left. The slope and scenery should fill more of the frame, the people should be about 20–25% smaller, still visibly countable in a 600-pixel-wide web photograph. Exactly SIX individual skiers, fully separated on the slope, one lead guide in brick red lowest downhill, four differently dressed guests, then one sweep guide in brick red highest uphill. The critical change is they DO NOT follow a straight diagonal and they DO NOT repeat poses. Give them staggered lateral positions across a wide, irregular Z-shaped corridor, with these approximate screen coordinates in a normalized frame, from left/top: lead x27% y83%, guest 1 x23% y65%, guest 2 x47% y64%, guest 3 x67% y51%, guest 4 x55% y37%, sweep x83% y27%. This creates an unbalanced, naturally changing spacing. Let the lead guide point skis across the slope in a wide turn, first guest run slightly more upright with skis pointed down the fall line, second lean far into the opposite edge leaving a short thin spray, third finish a flatter traverse with little or no powder plume, fourth make a compact strong turn with the thickest snow spray, and the rear guide glide higher across the slope in a different stance with skis almost parallel to the distant ridge. Use credible posture and gear from a real backcountry sports photograph. Any visible ski tracks should curve in different widths and have irregular intersections and gaps, only 2–3 pronounced plumes, no parallel cloned rooster tails, no repeated cutout silhouette, no symmetry. The framing should feel caught candidly in one instant, not posed, loosely composed with atmospheric perspective, subtle sensor grain and muted charcoal shadows. No other people, no helicopter visible, no text, logo, or watermark.
 
 </details>

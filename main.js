@@ -100,41 +100,116 @@ function prepareSnow() {
   }
 
   resize();
-  motion.addEventListener("change", sync);
   window.addEventListener("resize", resize, { passive: true });
+  motion.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   sync();
 }
 
-function preparePlan() {
-  const dialog = document.querySelector("#trip-plan");
-  const form = document.querySelector("#plan-form");
-  const result = document.querySelector(".plan-result");
+function prepareFilm() {
+  if (!("IntersectionObserver" in window)) return;
 
-  for (const link of document.querySelectorAll("[data-open-plan]")) {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      dialog.showModal();
+  const video = document.querySelector(".travel-film video");
+  let visible = false;
+
+  function sync() {
+    if (!visible || motion.matches || document.hidden) {
+      video.pause();
+      return;
+    }
+
+    video.play().catch(() => {
+      // The poster stays visible when autoplay is unavailable.
     });
   }
 
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.1;
+    sync();
+  }, { threshold: 0.1 }).observe(video);
 
-  form.addEventListener("change", () => {
-    result.hidden = true;
-  });
+  motion.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+}
+
+function preparePlan() {
+  const form = document.querySelector("#plan-form");
+  const example = document.querySelector("#plan-result");
+  const title = document.querySelector("#example-title");
+  const personPrice = example.querySelector("[data-person-price]");
+  const weatherRefund = example.querySelector("[data-weather-refund]");
+  const weatherTotal = example.querySelector("[data-weather-total]");
+  const weatherPerson = example.querySelector("[data-weather-person]");
+  const estimate = document.querySelector("#price");
+  const total = Number(estimate.dataset.tripCost);
+  const hourlyRate = Number(estimate.dataset.hourCost);
+  const flightHours = Number(estimate.dataset.flightHours);
+  const refundedHours = flightHours - Number(example.dataset.weatherHours);
+  const refund = refundedHours * hourlyRate;
+  const afterRefund = total - refund;
+  const numberFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
+  const usd = (amount) => `$${numberFormat.format(amount)}`;
+
+  const prices = { total, double: total / 2, quad: total / 4, hour: hourlyRate, flight: flightHours * hourlyRate };
+  for (const label of document.querySelectorAll("[data-trip-value]")) {
+    label.textContent = usd(prices[label.dataset.tripValue]);
+  }
+
+  function renderPlan() {
+    const { week, group } = form.elements;
+    const guests = Number(group.value);
+    const selection = `${week.selectedOptions[0].textContent} · ${group.selectedOptions[0].textContent}`;
+    title.textContent = selection;
+    personPrice.textContent = usd(total / guests);
+    weatherRefund.textContent = usd(refund);
+    weatherTotal.textContent = usd(afterRefund);
+    weatherPerson.textContent = usd(afterRefund / guests);
+    return selection;
+  }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const values = new FormData(form);
-    const group = form.elements.group.selectedOptions[0].textContent;
-    result.textContent = `${values.get("month")} · ${group} · 7 дней. Рельеф — ${values.get("terrain").toLowerCase()}.`;
-    result.hidden = false;
+    renderPlan();
+    title.focus({ preventScroll: true });
   });
+
+  form.hidden = false;
+  prepareInquiry(renderPlan);
+}
+
+function prepareInquiry(renderPlan) {
+  const dialog = document.querySelector("#trip-inquiry");
+  if (typeof dialog.showModal !== "function") return;
+
+  const opener = document.querySelector("#contact-manager");
+  const request = document.querySelector("#inquiry-form");
+  const confirmation = dialog.querySelector(".inquiry-confirmation");
+  const status = document.querySelector("#inquiry-status");
+  const trip = document.querySelector("#inquiry-trip");
+
+  opener.addEventListener("click", () => {
+    trip.textContent = renderPlan();
+    dialog.showModal();
+  });
+
+  request.addEventListener("submit", (event) => {
+    event.preventDefault();
+    request.reset();
+    request.hidden = true;
+    confirmation.hidden = false;
+    status.focus();
+  });
+
+  dialog.addEventListener("close", () => {
+    request.reset();
+    request.hidden = false;
+    confirmation.hidden = true;
+  });
+
+  opener.parentElement.hidden = false;
 }
 
 preparePlan();
 prepareReveals();
 prepareSnow();
+prepareFilm();
